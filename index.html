@@ -1,0 +1,595 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Era uma vez - Biblioteca Infantil</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #fff8ec;
+    color: #38435a;
+}
+
+header {
+    background: linear-gradient(135deg, #ffb6c1, #ffd580);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    color: #743c78;
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+nav {
+    background: #fff;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px #0001;
+}
+
+nav a {
+    color: #743c78;
+    font-weight: bold;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.boas-vindas {
+    background: #e0f5d5;
+    border-radius: 25px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.boas-vindas h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #3e7c59;
+}
+
+.boas-vindas p {
+    font-size: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px #0001;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card .imagem {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+}
+
+.card h3 {
+    padding: 15px 15px 5px;
+    font-size: 22px;
+    text-align: center;
+}
+
+.card p {
+    text-align: center;
+    padding: 5px 15px 15px;
+}
+
+.card button {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    background: #ffb84d;
+    color: #50331a;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #ffce75;
+}
+
+#leitura {
+    display: none;
+    background: white;
+    margin-top: 35px;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 5px 15px #0001;
+}
+
+#leitura h2 {
+    text-align: center;
+    color: #743c78;
+    margin-bottom: 15px;
+    font-size: 30px;
+}
+
+.ilustracao {
+    text-align: center;
+    font-size: 100px;
+    margin: 15px 0;
+}
+
+#textoHistoria {
+    font-size: 21px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin: 20px 0;
+}
+
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.controles button, .quiz button, .fechar {
+    border: none;
+    border-radius: 15px;
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ouvir {
+    background: #c6e9ff;
+}
+
+.parar {
+    background: #ffd1d1;
+}
+
+.fechar {
+    background: #e9d5ff;
+}
+
+.quiz {
+    background: #fff2cc;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.quiz h3 {
+    margin-bottom: 15px;
+    color: #875600;
+}
+
+.quiz button {
+    background: #fff;
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 10px 0;
+    border: 2px solid #ffe09b;
+}
+
+.quiz button:hover {
+    background: #ffebbd;
+}
+
+#resultado {
+    font-weight: bold;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #d9c7f3;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    #textoHistoria {
+        font-size: 18px;
+    }
+
+    #leitura {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 Era uma vez... 📚</h1>
+    <p>Um mundo mágico de histórias e aventuras!</p>
+</header>
+
+<nav>
+    <a href="#inicio">🏠 Início</a>
+    <a href="#historias">📚 Histórias</a>
+</nav>
+
+<main class="container" id="inicio">
+
+    <section class="boas-vindas">
+        <h2>Olá, pequeno leitor! 🥰</h2>
+        <p>
+            Escolha uma história, prepare sua imaginação
+            e embarque em uma aventura!
+        </p>
+    </section>
+
+    <h2 id="historias" style="text-align:center; margin-bottom:25px;">
+        📖 Escolha sua historinha!
+    </h2>
+
+    <section class="grid">
+
+        <article class="card">
+            <div class="imagem" style="background:#ffe0e0;">
+                🧺🐺
+            </div>
+            <h3>Chapeuzinho Vermelho</h3>
+            <p>Uma aventura pela floresta!</p>
+            <button onclick="abrirHistoria(0)">Ler história ✨</button>
+        </article>
+
+        <article class="card">
+            <div class="imagem" style="background:#d9f5d0;">
+                🐷🏠
+            </div>
+            <h3>Os Três Porquinhos</h3>
+            <p>Uma aventura com casas e amizade!</p>
+            <button onclick="abrirHistoria(1)">Ler história ✨</button>
+        </article>
+
+        <article class="card">
+            <div class="imagem" style="background:#f8e1ff;">
+                👧🍬
+            </div>
+            <h3>João e Maria</h3>
+            <p>Uma aventura cheia de descobertas!</p>
+            <button onclick="abrirHistoria(2)">Ler história ✨</button>
+        </article>
+
+        <article class="card">
+            <div class="imagem" style="background:#d9f0ff;">
+                🦆🌷
+            </div>
+            <h3>O Patinho Feio</h3>
+            <p>Uma história sobre carinho e respeito!</p>
+            <button onclick="abrirHistoria(3)">Ler história ✨</button>
+        </article>
+
+    </section>
+
+    <section id="leitura">
+
+        <h2 id="tituloHistoria"></h2>
+
+        <div class="ilustracao" id="ilustracao"></div>
+
+        <div class="controles">
+            <button class="ouvir" onclick="ouvirHistoria()">
+                🔊 Ouvir história
+            </button>
+
+            <button class="parar" onclick="pararVoz()">
+                ⏹ Parar
+            </button>
+
+            <button class="fechar" onclick="fecharHistoria()">
+                📚 Voltar
+            </button>
+        </div>
+
+        <div id="textoHistoria"></div>
+
+        <section class="quiz">
+            <h3>🧠 Vamos ver se você prestou atenção?</h3>
+            <div id="pergunta"></div>
+            <div id="respostas"></div>
+            <p id="resultado"></p>
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>🌟 Era uma vez... um mundo de imaginação! 🌟</p>
+</footer>
+
+<script>
+
+const historias = [
+
+    {
+        titulo: "Chapeuzinho Vermelho",
+        ilustracao: "👧🏻🧺🌳",
+        texto: `Era uma vez uma menina muito querida por todos.
+Ela sempre usava um capuz vermelho que sua avó havia feito.
+Por isso, todos a chamavam de Chapeuzinho Vermelho.
+
+Certo dia, sua mãe preparou uma cesta com bolinhos e frutas.
+
+— Filha, leve esta cesta para sua avó, que está doente. Ela mora do outro lado da floresta. Vá pelo caminho e não se distraia!
+
+Chapeuzinho prometeu obedecer e saiu alegremente.
+
+No caminho, encontrou um lobo que perguntou:
+
+— Onde você está indo, menina?
+
+— Estou levando alimentos para minha avó, que mora em uma casinha do outro lado da floresta.
+
+O lobo teve uma ideia malvada. Ele correu por um caminho mais curto até a casa da avó.
+
+Quando chegou, bateu à porta e fingiu ser Chapeuzinho. A avó, sem desconfiar, abriu a porta. O lobo entrou e a escondeu em um lugar seguro, depois vestiu suas roupas e deitou na cama.
+
+Pouco depois, Chapeuzinho chegou.
+
+— Vovó, que olhos grandes você tem!
+
+— São para enxergar melhor!
+
+— Vovó, que orelhas grandes você tem!
+
+— São para ouvir melhor!
+
+— Vovó, que boca grande você tem!
+
+— É para falar melhor!
+
+Chapeuzinho percebeu que algo estava errado e começou a pedir ajuda.
+
+Um guarda florestal que passava perto da casa ouviu o barulho, entrou e encontrou o lobo. Ele conseguiu ajudar a menina e a avó a saírem em segurança.
+
+O lobo fugiu para longe e nunca mais voltou.
+
+Chapeuzinho abraçou sua avó e aprendeu que deveria ter cuidado ao conversar com desconhecidos e sempre ouvir os conselhos de sua família.
+
+E assim, as duas ficaram felizes e seguras.`,
+
+        pergunta: "O que Chapeuzinho levava para sua avó?",
+        respostas: ["Uma cesta de alimentos", "Uma bola", "Um brinquedo"],
+        correta: 0
+    },
+
+    {
+        titulo: "Os Três Porquinhos",
+        ilustracao: "🐷🐷🐷🏠",
+        texto: `Era uma vez três porquinhos que decidiram construir suas próprias casas.
+
+O primeiro porquinho construiu uma casa de palha. Ele queria terminar rapidamente para poder brincar.
+
+O segundo porquinho construiu uma casa de madeira. Ele também queria terminar logo.
+
+O terceiro porquinho decidiu construir uma casa de tijolos. Ele trabalhou bastante e levou mais tempo para terminar.
+
+Certo dia, um lobo apareceu.
+
+Ele foi até a casa de palha e soprou muito forte!
+
+A casa caiu, e o primeiro porquinho correu para a casa de madeira do irmão.
+
+O lobo foi até a casa de madeira e soprou novamente. A casa também caiu!
+
+Os dois porquinhos correram para a casa de tijolos do terceiro irmão.
+
+O lobo soprou, soprou e soprou, mas a casa não caiu!
+
+Os três porquinhos ficaram seguros dentro da casa.
+
+O lobo tentou encontrar outra maneira de entrar, mas não conseguiu. Cansado, desistiu e foi embora.
+
+Os porquinhos aprenderam que trabalhar com cuidado, planejamento e dedicação pode fazer toda a diferença.
+
+E os três passaram a brincar juntos, felizes e seguros, em sua casa de tijolos.`,
+
+        pergunta: "Qual porquinho construiu a casa de tijolos?",
+        respostas: ["O primeiro", "O segundo", "O terceiro"],
+        correta: 2
+    },
+
+    {
+        titulo: "João e Maria",
+        ilustracao: "👦🏻👧🏻🍭🏡",
+        texto: `Era uma vez dois irmãos chamados João e Maria.
+
+Eles viviam com sua família perto de uma grande floresta.
+
+Certo dia, os irmãos foram passear pela floresta e acabaram se afastando do caminho que conheciam.
+
+Enquanto procuravam o caminho de volta, encontraram uma casinha muito diferente. Ela parecia feita de doces, biscoitos e chocolates!
+
+Os irmãos ficaram curiosos e se aproximaram.
+
+Na casa vivia uma senhora que os convidou para entrar. Mas ela tinha planos malvados e queria prender os irmãos.
+
+João e Maria perceberam que precisavam agir com inteligência e coragem.
+
+Maria encontrou uma maneira de escapar e ajudou João a sair também.
+
+Eles correram pela floresta até encontrarem um caminho conhecido.
+
+Depois de caminhar bastante, conseguiram voltar para casa e reencontrar sua família.
+
+Os irmãos ficaram muito felizes e aprenderam a importância de permanecer juntos, pedir ajuda e ter cuidado com lugares e pessoas desconhecidas.
+
+E assim, a família viveu feliz novamente.`,
+
+        pergunta: "O que os irmãos encontraram na floresta?",
+        respostas: ["Uma casa feita de doces", "Um castelo de pedras", "Uma escola"],
+        correta: 0
+    },
+
+    {
+        titulo: "O Patinho Feio",
+        ilustracao: "🐣🦆🦢",
+        texto: `Era uma vez uma mamãe pata que esperava seus filhotes nascerem.
+
+Um dia, os ovos começaram a quebrar. De cada um saiu um patinho amarelinho e fofinho.
+
+Mas um dos filhotes era diferente: ele era maior, tinha penas cinzentas e não parecia igual aos outros.
+
+Alguns animais faziam comentários desagradáveis, e o patinho ficou triste.
+
+Ele decidiu partir para procurar um lugar onde pudesse ser aceito.
+
+Durante sua jornada, passou por muitos lugares, enfrentou frio e sentiu saudades.
+
+Quando chegou a primavera, encontrou um grupo de aves muito bonitas nadando em um lago.
+
+Ao olhar para a água, viu seu reflexo e percebeu que havia se transformado em um lindo cisne!
+
+As outras aves o receberam com carinho.
+
+O patinho, agora um cisne, descobriu que ser diferente não era algo ruim. Cada um tem sua beleza e seu valor.
+
+E ele viveu feliz, rodeado de amigos.`,
+
+        pergunta: "No final da história, o patinho se transforma em quê?",
+        respostas: ["Um pato amarelo", "Um cisne", "Um ganso"],
+        correta: 1
+    }
+
+];
+
+let historiaAtual = 0;
+
+function abrirHistoria(indice) {
+
+    historiaAtual = indice;
+
+    const h = historias[indice];
+
+    document.getElementById("tituloHistoria").textContent = h.titulo;
+    document.getElementById("ilustracao").textContent = h.ilustracao;
+    document.getElementById("textoHistoria").textContent = h.texto;
+
+    document.getElementById("leitura").style.display = "block";
+
+    montarQuiz();
+
+    document.getElementById("resultado").textContent = "";
+
+    document.getElementById("leitura").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function fecharHistoria() {
+    pararVoz();
+    document.getElementById("leitura").style.display = "none";
+
+    document.getElementById("inicio").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function ouvirHistoria() {
+
+    pararVoz();
+
+    const texto = historias[historiaAtual].texto;
+
+    const fala = new SpeechSynthesisUtterance(texto);
+
+    fala.lang = "pt-BR";
+    fala.rate = 0.85;
+    fala.pitch = 1.1;
+
+    speechSynthesis.speak(fala);
+}
+
+function pararVoz() {
+    speechSynthesis.cancel();
+}
+
+function montarQuiz() {
+
+    const h = historias[historiaAtual];
+
+    document.getElementById("pergunta").textContent = h.pergunta;
+
+    const area = document.getElementById("respostas");
+
+    area.innerHTML = "";
+
+    h.respostas.forEach((resposta, indice) => {
+
+        const botao = document.createElement("button");
+
+        botao.textContent = resposta;
+
+        botao.onclick = () => verificarResposta(indice);
+
+        area.appendChild(botao);
+    });
+}
+
+function verificarResposta(indice) {
+
+    const h = historias[historiaAtual];
+
+    const resultado = document.getElementById("resultado");
+
+    if (indice === h.correta) {
+
+        resultado.textContent = "🎉 Muito bem! Você acertou!";
+        resultado.style.color = "#218838";
+
+    } else {
+
+        resultado.textContent = "💛 Quase! Tente mais uma vez!";
+        resultado.style.color = "#d97706";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
